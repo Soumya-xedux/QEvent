@@ -10,11 +10,11 @@ export default function TagsPage() {
       .then(res => res.json())
       .then(data => setTags(data));
   }, []);
-
+  console.log(tags);
   return (
     <div className="flex flex-wrap gap-3 p-4">
       {tags.map(tag => (
-        <Tag key={tag} tag={tag} />
+        <Tag tag={tag} />
       ))}
     </div>
   );

@@ -20,15 +20,16 @@ export default function EventsPage() {
   //   : events;
   const filteredEvents = events.filter((event) => {
     if (artist) return event.artist === artist;
-    if (tag) return event.tag === tag;
+    if (tag) return event.tags.includes(tag);
     return true;
   });
 
   return (
     <div className="grid grid-cols-3 gap-4 p-4">
-      {filteredEvents.map((event) => (
+
+      {filteredEvents ? filteredEvents.map((event) => (
         <EventCard eventData={event} />
-      ))}
+      )) : <p>No events found.</p>  }
     </div>
   );
 }
